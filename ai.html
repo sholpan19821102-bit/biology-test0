@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI панелі</title>
+</head>
+<body>
+
+<h2>AI көмекші</h2>
+
+<input id="q" placeholder="Сұрақ номері (1-20)">
+<button onclick="getHelp()">Түсіндіру</button>
+
+<p id="answer"></p>
+
+<script src="questions.js"></script>
+<script>
+function getHelp() {
+  const index = document.getElementById("q").value - 1;
+
+  if (questions[index]) {
+    document.getElementById("answer").innerText =
+      questions[index].explanation;
+  } else {
+    document.getElementById("answer").innerText = "Қате номер";
+  }
+}
+</script>
+
+</body>
+</html>

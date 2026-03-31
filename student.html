@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Оқушы панелі</title>
+</head>
+<body>
+
+<h2>Оқушы панелі</h2>
+
+<input id="name" placeholder="Атыңды енгіз">
+<button onclick="startTest()">Тест бастау</button>
+
+<div id="quiz"></div>
+<button onclick="submitTest()">Жіберу</button>
+
+<script src="questions.js"></script>
+<script>
+let score = 0;
+
+function startTest() {
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+
+  questions.forEach((q, i) => {
+    quiz.innerHTML += `<p>${i+1}. ${q.question}</p>` +
+      q.options.map((opt, j) =>
+        `<label>
+          <input type="radio" name="q${i}" value="${j}"> ${opt}
+        </label><br>`
+      ).join("");
+  });
+}
+
+function submitTest() {
+  score = 0;
+
+  questions.forEach((q, i) => {
+    const ans = document.querySelector(`input[name=q${i}]:checked`);
+    if (ans && ans.value == q.answer) score++;
+  });
+
+  const name = document.getElementById("name").value;
+
+  localStorage.setItem("studentName", name);
+  localStorage.setItem("score", score);
+
+  alert(name + " нәтижең: " + score);
+}
+</script>
+
+</body>
+</html>
